@@ -5,6 +5,7 @@
 html,
 body {
   margin: 0;
+  padding: 0;
   min-height: 100vh;
   background: #b8cb7e;
   font-family: Arial, Helvetica, sans-serif;
@@ -12,24 +13,27 @@ body {
 }
 
 .page {
-  max-width: 900px;
+  max-width: 760px;
   margin: 0 auto;
   padding: 70px 30px;
 }
 
-.calc-row {
-  display: flex;
+#calc-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 30px;
-  align-items: flex-start;
-  flex-wrap: wrap;
+  align-items: start;
 }
 
 .col {
-  width: 320px;
+  display: flex;
+  flex-direction: column;
 }
 
 label {
   display: block;
+  height: 20px;
+  line-height: 20px;
   margin-bottom: 6px;
   font-size: 15px;
   color: #2b2b2b;
@@ -60,7 +64,8 @@ input:focus {
 #button1 {
   margin-top: 14px;
   width: 100%;
-  padding: 12px;
+  height: 42px;
+  padding: 0;
   font-size: 15px;
   color: #ffffff;
   background: #a51c23;
@@ -93,4 +98,10 @@ input:focus {
 
 .result:empty {
   display: none;
+}
+
+@media (max-width: 600px) {
+  #calc-form {
+    grid-template-columns: 1fr;
+  }
 }
