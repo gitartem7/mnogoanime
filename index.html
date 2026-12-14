@@ -2,33 +2,43 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Калькулятор заказа</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор стоимости заказа</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="box">
-    <h1>Боксёрский магазин</h1>
-    <p>Калькулятор стоимости заказа</p>
+  <main class="page">
+    <section class="calc">
+      <h1>Калькулятор стоимости заказа</h1>
 
-    <form id="calcForm">
-      <label for="select1">Товар:</label>
-      <select name="select1" id="select1">
-        <option value="3500">Перчатки — 3500 руб.</option>
-        <option value="450">Бинты — 450 руб.</option>
-        <option value="2800">Шлем — 2800 руб.</option>
-        <option value="5200">Груша — 5200 руб.</option>
-        <option value="600">Скакалка — 600 руб.</option>
-      </select>
+      <form id="calc-form" class="calc-row" novalidate>
+        <div class="col">
+          <label for="select1">Товар:</label>
+          <select id="select1" name="select1">
+            <option value="100">Чай — 100 ₽</option>
+            <option value="150">Кофе — 150 ₽</option>
+            <option value="80">Печенье — 80 ₽</option>
+            <option value="120">Шоколад — 120 ₽</option>
+          </select>
 
-      <label for="field1">Количество:</label>
-      <input name="field1" id="field1" type="text" placeholder="Введите количество">
+          <button id="button1" type="button">Рассчитать</button>
+        </div>
 
-      <button id="button1" type="button">Посчитать</button>
-    </form>
+        <div class="col">
+          <label for="field1">Количество:</label>
+          <input id="field1" name="field1" type="text" placeholder="Например: 3">
 
-    <div id="error"></div>
-    <div id="result"></div>
-  </div>
+          <div class="author">
+            © Жук Артём Андреевич<br>
+            Кубанский государственный университет
+          </div>
+        </div>
+      </form>
+
+      <p id="error" class="error"></p>
+      <div id="result" class="result"></div>
+    </section>
+  </main>
 </body>
 </html>
