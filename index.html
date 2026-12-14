@@ -1,1 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Боксёрский магазин — калькулятор заказа</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="calculator">
+    <h1>Боксёрский магазин</h1>
+    <p class="subtitle">Калькулятор стоимости заказа</p>
 
+    <form id="order-form" novalidate>
+      <label for="product">Товар:</label>
+      <select id="product" name="product">
+        <option value="3500">Боксёрские перчатки — 3500 ₽</option>
+        <option value="450">Боксёрские бинты — 450 ₽</option>
+        <option value="2800">Защитный шлем — 2800 ₽</option>
+        <option value="5200">Груша боксёрская — 5200 ₽</option>
+        <option value="600">Скакалка — 600 ₽</option>
+      </select>
+
+      <label for="quantity">Количество:</label>
+      <input id="quantity" name="quantity" type="text"
+             inputmode="numeric" placeholder="Введите количество">
+
+      <button id="calc-button" type="button">Рассчитать</button>
+    </form>
+
+    <p id="error" class="error" role="alert"></p>
+    <p id="result" class="result"></p>
+  </main>
+</body>
+</html>
