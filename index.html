@@ -2,35 +2,33 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Боксёрский магазин — калькулятор заказа</title>
+  <title>Калькулятор заказа</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="calculator">
+  <div class="box">
     <h1>Боксёрский магазин</h1>
-    <p class="subtitle">Калькулятор стоимости заказа</p>
+    <p>Калькулятор стоимости заказа</p>
 
-    <form id="order-form" novalidate>
-      <label for="product">Товар:</label>
-      <select id="product" name="product">
-        <option value="3500">Боксёрские перчатки — 3500 ₽</option>
-        <option value="450">Боксёрские бинты — 450 ₽</option>
-        <option value="2800">Защитный шлем — 2800 ₽</option>
-        <option value="5200">Груша боксёрская — 5200 ₽</option>
-        <option value="600">Скакалка — 600 ₽</option>
+    <form id="calcForm">
+      <label for="select1">Товар:</label>
+      <select name="select1" id="select1">
+        <option value="3500">Перчатки — 3500 руб.</option>
+        <option value="450">Бинты — 450 руб.</option>
+        <option value="2800">Шлем — 2800 руб.</option>
+        <option value="5200">Груша — 5200 руб.</option>
+        <option value="600">Скакалка — 600 руб.</option>
       </select>
 
-      <label for="quantity">Количество:</label>
-      <input id="quantity" name="quantity" type="text"
-             inputmode="numeric" placeholder="Введите количество">
+      <label for="field1">Количество:</label>
+      <input name="field1" id="field1" type="text" placeholder="Введите количество">
 
-      <button id="calc-button" type="button">Рассчитать</button>
+      <button id="button1" type="button">Посчитать</button>
     </form>
 
-    <p id="error" class="error" role="alert"></p>
-    <p id="result" class="result"></p>
-  </main>
+    <div id="error"></div>
+    <div id="result"></div>
+  </div>
 </body>
 </html>
