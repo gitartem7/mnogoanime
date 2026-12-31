@@ -3,35 +3,163 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Калькулятор стоимости заказа</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <meta name="theme-color" content="#8f1025">
+  <title>С Новым годом, сестрёнка! 🎄</title>
+  <style>
+    :root {
+      --red: #8f1025;
+      --deep: #570b1a;
+      --gold: #ffd879;
+      --cream: #fff8eb;
+      --ink: #35151b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255,215,121,.15), transparent 25rem),
+        radial-gradient(circle at 85% 40%, rgba(255,255,255,.08), transparent 22rem),
+        linear-gradient(145deg, #450817, #8f1025 52%, #5b0a1c);
+      min-height: 100vh; overflow-x: hidden;
+    }
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+    .flake { position: absolute; top: -20px; color: white; opacity: .8; animation: fall linear infinite; text-shadow: 0 0 8px #fff; }
+    @keyframes fall { to { transform: translate3d(35px, 110vh, 0) rotate(360deg); } }
+    header { min-height: 88vh; display: grid; place-items: center; padding: 70px 20px 55px; text-align: center; position: relative; }
+    .hero { max-width: 900px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--gold); letter-spacing: .22em; text-transform: uppercase; font: 700 12px/1.5 Arial, sans-serif; }
+    h1 { font-size: clamp(42px, 8vw, 88px); line-height: .98; margin: 22px 0; color: #fff4d7; text-shadow: 0 5px 25px #25030b; }
+    .hero p { font: 18px/1.7 Arial, sans-serif; max-width: 650px; margin: 0 auto; color: #ffe9e2; }
+    .ornament { color: var(--gold); font-size: 30px; letter-spacing: .5em; margin: 30px 0; }
+    .button {
+      display: inline-block; margin-top: 30px; padding: 15px 25px; border-radius: 999px;
+      color: #5b1020; background: linear-gradient(135deg, #ffe9a8, #eab84d);
+      text-decoration: none; font: bold 15px Arial, sans-serif; box-shadow: 0 8px 24px #31051088;
+      border: 0; cursor: pointer; transition: transform .2s, filter .2s;
+    }
+    .button:hover { transform: translateY(-3px); filter: brightness(1.06); }
+    main { max-width: 1080px; margin: auto; padding: 0 20px 80px; }
+    section { margin: 0 auto 75px; }
+    .panel {
+      background: rgba(255,248,235,.96); color: var(--ink); border: 1px solid #f4d38b;
+      border-radius: 28px; padding: clamp(25px, 5vw, 52px); box-shadow: 0 18px 55px #25030b55;
+    }
+    h2 { color: var(--red); text-align: center; font-size: clamp(28px, 4vw, 42px); margin: 0 0 25px; }
+    .wish { font: 17px/1.85 Arial, sans-serif; text-align: center; max-width: 790px; margin: auto; }
+    .wish strong { color: #9c1932; }
+    .wish-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 30px; }
+    .wish-item { background: #fff0d6; border: 1px solid #f0d49c; border-radius: 17px; padding: 18px; font: 15px/1.5 Arial,sans-serif; }
+    .wish-item span { display: block; font-size: 23px; margin-bottom: 7px; }
+    .gallery-intro { text-align: center; font: 16px/1.6 Arial,sans-serif; color: #ffe8d9; margin: -10px auto 25px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .photo { margin: 0; overflow: hidden; border-radius: 20px; border: 3px solid #f6d58b; background: #fff; box-shadow: 0 12px 30px #25030b66; cursor: zoom-in; }
+    .photo img { width: 100%; height: 310px; object-fit: cover; display: block; transition: transform .45s; }
+    .photo:hover img { transform: scale(1.05); }
+    .photo figcaption { color: #5b1020; text-align: center; padding: 13px 8px; font: bold 14px Arial,sans-serif; }
+    .closing { text-align: center; padding: 45px 20px 15px; }
+    .closing h2 { color: #ffe5a0; }
+    .closing p { font: 17px/1.7 Arial,sans-serif; color: #ffebe2; }
+    footer { text-align: center; padding: 0 15px 28px; color: #f5c8b7; font: 12px Arial,sans-serif; opacity: .85; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 10; background: #160208ed; padding: 25px; align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 88vh; border: 3px solid var(--gold); border-radius: 12px; }
+    .close { position: absolute; top: 18px; right: 24px; color: white; font: 36px Arial; cursor: pointer; }
+    @media (max-width: 700px) {
+      header { min-height: 78vh; }
+      .gallery { grid-template-columns: 1fr; max-width: 520px; margin: auto; }
+      .photo img { height: auto; max-height: 430px; object-fit: cover; }
+      .wish-list { grid-template-columns: 1fr; }
+      .hero p { font-size: 16px; }
+    }
+  </style>
 </head>
 <body>
-  <main class="page">
-    <section class="calc">
-      <form id="calc-form" class="calc-row" novalidate>
-        <div class="col">
-          <label for="select1">Товар:</label>
-          <select id="select1" name="select1">
-            <option value="100">Чай — 100 ₽</option>
-            <option value="150">Кофе — 150 ₽</option>
-            <option value="80">Печенье — 80 ₽</option>
-            <option value="120">Шоколад — 120 ₽</option>
-          </select>
-        </div>
+  <div class="snow" aria-hidden="true" id="snow"></div>
+  <header>
+    <div class="hero">
+      <div class="eyebrow">✨ 31 декабря · Время чудес ✨</div>
+      <div class="ornament">✦ ❄ ✦</div>
+      <h1>С Новым годом,<br>сестрёнка!</h1>
+      <p>Пусть новый год будет похож на настоящую сказку — с тёплыми моментами, приятными сюрпризами, смехом и мечтами, которые обязательно сбываются.</p>
+      <a class="button" href="#wishes">Открыть поздравление ↓</a>
+      <div class="ornament">🎄 ✨ 🎁</div>
+    </div>
+  </header>
 
-        <div class="col">
-          <label for="field1">Количество:</label>
-          <input id="field1" name="field1" type="text" placeholder="Например: 3">
+  <main>
+    <section class="panel" id="wishes">
+      <h2>Мои пожелания тебе ❤️</h2>
+      <div class="wish">
+        Дорогая сестра! Поздравляю тебя с <strong>2027 годом</strong>! Желаю, чтобы каждый день приносил повод улыбнуться, рядом всегда были любимые и надёжные люди, а в душе оставалось место для радости, вдохновения и маленьких чудес.
+        <br><br>
+        Пусть всё задуманное постепенно становится реальностью. Желаю тебе крепкого здоровья, душевного спокойствия, ярких впечатлений, удачи во всех начинаниях и побольше счастливых мгновений. Никогда не переставай мечтать, верить в себя и радоваться жизни. Пусть этот год будет добрым, светлым и по-настоящему твоим!
+      </div>
+      <div class="wish-list">
+        <div class="wish-item"><span>💫</span><strong>Счастья</strong><br>Побольше искренних улыбок и поводов радоваться.</div>
+        <div class="wish-item"><span>🌟</span><strong>Удачи</strong><br>Пусть новые возможности открываются вовремя.</div>
+        <div class="wish-item"><span>❤️</span><strong>Любви и тепла</strong><br>Пусть рядом будут люди, с которыми хорошо.</div>
+        <div class="wish-item"><span>🎁</span><strong>Исполнения желаний</strong><br>Пусть приятных сюрпризов будет больше, чем ожидалось.</div>
+      </div>
+    </section>
 
-          <button id="button1" type="button">Рассчитать</button>
-        </div>
-      </form>
+    <section>
+      <h2 style="color:#ffe5a0">Наши тёплые моменты 📸</h2>
+      <p class="gallery-intro">Немного воспоминаний, которые хочется сохранить. Нажми на фотографию, чтобы посмотреть её крупнее.</p>
+      <div class="gallery">
+        <figure class="photo" data-full="images/family-evening.jpg">
+          <img src="images/family-evening.jpg" alt="Совместный вечер и семейные воспоминания" loading="lazy">
+          <figcaption>Тёплые вечера ✨</figcaption>
+        </figure>
+        <figure class="photo" data-full="images/family-trip.jpg">
+          <img src="images/family-trip.jpg" alt="Совместная поездка" loading="lazy">
+          <figcaption>Наши поездки ☀️</figcaption>
+        </figure>
+        <figure class="photo" data-full="images/summer-memory.jpg">
+          <img src="images/summer-memory.jpg" alt="Летнее воспоминание" loading="lazy">
+          <figcaption>Моменты счастья 💛</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <p id="error" class="error"></p>
-      <div id="result" class="result"></div>
+    <section class="closing">
+      <div class="ornament">❄ ✦ ❄</div>
+      <h2>Пусть 2027 будет незабываемым!</h2>
+      <p>Спасибо за все наши общие воспоминания.<br>Пусть впереди нас ждёт ещё много счастливых историй.</p>
+      <div style="font-size:38px;margin-top:22px">🎄 ❤️ 🥂</div>
     </section>
   </main>
+  <footer>Сделано с теплом специально для тебя · Новый год 2027</footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <span class="close" id="close" aria-label="Закрыть">&times;</span>
+    <img id="lightbox-img" src="" alt="Фотография крупным планом">
+  </div>
+  <script>
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 65; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'flake';
+      flake.textContent = Math.random() > .5 ? '❄' : '·';
+      flake.style.left = Math.random() * 100 + '%';
+      flake.style.fontSize = (8 + Math.random() * 15) + 'px';
+      flake.style.animationDuration = (7 + Math.random() * 13) + 's';
+      flake.style.animationDelay = (-Math.random() * 18) + 's';
+      snow.appendChild(flake);
+    }
+    const lightbox = document.getElementById('lightbox');
+    const large = document.getElementById('lightbox-img');
+    document.querySelectorAll('.photo').forEach(photo => {
+      photo.addEventListener('click', () => {
+        large.src = photo.dataset.full;
+        lightbox.classList.add('open');
+      });
+    });
+    function closePhoto() { lightbox.classList.remove('open'); large.src = ''; }
+    document.getElementById('close').addEventListener('click', closePhoto);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closePhoto(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePhoto(); });
+  </script>
 </body>
 </html>
